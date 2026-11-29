@@ -76,19 +76,19 @@ function App() {
               type="button"
               onClick={handleExportTechnologies}
             >
-              <span>↓</span> Exportar JSON
+              <span aria-hidden="true">↓</span> Exportar JSON
             </button>
 
             <input
               id="import-json"
               type="file"
               accept=".json,application/json"
+              className="visually-hidden"
               onChange={handleImportTechnologies}
-              style={{ display: "none" }}
             />
 
             <label htmlFor="import-json" className="export-button">
-              <span>↑</span> Importar JSON
+              <span aria-hidden="true">↑</span> Importar JSON
             </label>
 
             <button
