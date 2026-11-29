@@ -158,7 +158,7 @@ select:focus-visible {
   margin-top: 10px;
   padding: 12px 22px;
   color: white;
-  background: #8178f8;
+  background: #655bea;
   border: none;
   border-radius: 8px;
   font-weight: 600;
@@ -168,7 +168,7 @@ select:focus-visible {
 }
 
 .technology-form button:hover {
-  background: #6b61e8;
+  background: #574ddd;
   transform: translateY(-2px);
 }
 
@@ -427,14 +427,14 @@ footer {
 .edit-form-actions button {
   padding: 11px 18px;
   color: #ffffff;
-  background: #7568e8;
+  background: #655bea;
   border: none;
   border-radius: 8px;
   font-weight: 600;
 }
 
 .edit-form-actions button:hover {
-  background: #897df5;
+  background: #574ddd;
 }
 
 .edit-form-actions button[type="button"] {
@@ -932,6 +932,25 @@ footer {
     border-color 0.2s;
 }
 
+/* El input de archivo queda oculto a la vista pero sigue siendo enfocable con
+   teclado; el foco se dibuja sobre la etiqueta que hace de botón. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.visually-hidden:focus-visible + .export-button {
+  outline: 2px solid #9b93ff;
+  outline-offset: 3px;
+}
+
 .export-button:hover {
   background: rgba(139, 131, 255, 0.2);
   border-color: #9184ff;
@@ -1071,5 +1090,18 @@ footer {
 
   .sort-select-wrapper {
     width: 100%;
+  }
+}
+
+/* MOVIMIENTO REDUCIDO: sin desplazamientos ni animaciones para quien lo pidió */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
