@@ -1,6 +1,7 @@
 type ConfirmModalProps = {
   title: string;
   message: string;
+  confirmLabel: string;
   onConfirm: () => void;
   onCancel: () => void;
 };
@@ -8,6 +9,7 @@ type ConfirmModalProps = {
 function ConfirmModal({
   title,
   message,
+  confirmLabel,
   onConfirm,
   onCancel,
 }: ConfirmModalProps) {
@@ -31,7 +33,7 @@ function ConfirmModal({
           </button>
 
           <button className="modal-confirm" onClick={onConfirm}>
-            Confirmar
+            {confirmLabel}
           </button>
         </div>
       </section>

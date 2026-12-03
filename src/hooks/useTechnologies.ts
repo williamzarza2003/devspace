@@ -48,9 +48,7 @@ export function useTechnologies() {
   const [pendingConfirmation, setPendingConfirmation] =
     useState<PendingConfirmation | null>(null);
 
-  const [pendingImport, setPendingImport] = useState<Technology[] | null>(
-    null,
-  );
+  const [pendingImport, setPendingImport] = useState<Technology[] | null>(null);
 
   useEffect(() => {
     localStorage.setItem(TECHNOLOGIES_KEY, JSON.stringify(technologies));
@@ -71,7 +69,7 @@ export function useTechnologies() {
   function handleAddTechnology(newTechnology: Technology) {
     if (titleExists(technologies, newTechnology.title)) {
       setNotification({
-        message: "Esta tecnología ya está registrada.",
+        message: `${newTechnology.title} ya está en tu lista.`,
         type: "error",
       });
       return;
@@ -83,15 +81,15 @@ export function useTechnologies() {
     ]);
 
     setNotification({
-      message: "Tecnología agregada correctamente.",
+      message: `Agregaste ${newTechnology.title}.`,
       type: "success",
     });
   }
 
   function handleDeleteTechnology(title: string) {
     setPendingConfirmation({
-      title: "Eliminar tecnología",
-      message: `¿Estás seguro de que querés eliminar ${title}? Esta acción no se puede deshacer.`,
+      title: `¿Eliminar ${title}?`,
+      message: "Después no se puede recuperar.",
       action: "delete",
       technologyTitle: title,
     });
@@ -112,7 +110,7 @@ export function useTechnologies() {
 
     if (!cleanTitle || !cleanDescription) {
       setNotification({
-        message: "Completá todos los campos.",
+        message: "Falta el nombre o la descripción. Completalos para guardar.",
         type: "error",
       });
       return;
@@ -120,7 +118,7 @@ export function useTechnologies() {
 
     if (titleExists(technologies, cleanTitle, originalEditingTitle)) {
       setNotification({
-        message: "Ya existe una tecnología con ese nombre.",
+        message: `Ya tenés otra tecnología llamada ${cleanTitle}. Usá otro nombre.`,
         type: "error",
       });
       return;
@@ -144,7 +142,7 @@ export function useTechnologies() {
     setOriginalEditingTitle(null);
 
     setNotification({
-      message: "Cambios guardados correctamente.",
+      message: "Cambios guardados.",
       type: "success",
     });
   }
@@ -156,9 +154,8 @@ export function useTechnologies() {
 
   function handleResetTechnologies() {
     setPendingConfirmation({
-      title: "Restaurar tecnologías",
-      message:
-        "¿Querés restaurar todas las tecnologías originales? Se perderán los cambios actuales.",
+      title: "¿Volver a la lista de ejemplo?",
+      message: "Se pierden los cambios que hiciste.",
       action: "reset",
     });
   }
@@ -179,7 +176,7 @@ export function useTechnologies() {
         );
 
         setNotification({
-          message: "Tecnología eliminada correctamente.",
+          message: `Eliminaste ${title}.`,
           type: "success",
         });
       }
@@ -187,7 +184,7 @@ export function useTechnologies() {
       setTechnologies(initialTechnologies);
 
       setNotification({
-        message: "Tecnologías originales restauradas.",
+        message: "Se cargó de nuevo la lista de ejemplo.",
         type: "success",
       });
     }
@@ -203,7 +200,7 @@ export function useTechnologies() {
     downloadJson(technologies, "devspace-technologies.json");
 
     setNotification({
-      message: "Tecnologías exportadas correctamente.",
+      message: "Se descargó devspace-technologies.json.",
       type: "success",
     });
   }
@@ -217,7 +214,7 @@ export function useTechnologies() {
 
     if (!file.name.toLowerCase().endsWith(".json")) {
       setNotification({
-        message: "Seleccioná un archivo con extensión .json.",
+        message: "Ese archivo no es .json. Elegí uno que termine en .json.",
         type: "error",
       });
       event.target.value = "";
@@ -231,7 +228,7 @@ export function useTechnologies() {
         setPendingImport(parseImportedTechnologies(reader.result as string));
 
         setNotification({
-          message: "Archivo válido. Confirmá la importación para continuar.",
+          message: "El archivo está bien. Confirmá para importarlo.",
           type: "info",
         });
       } catch (error) {
@@ -239,7 +236,7 @@ export function useTechnologies() {
           message:
             error instanceof Error
               ? error.message
-              : "No se pudo leer el archivo.",
+              : "No se pudo leer el archivo. Probá de nuevo.",
           type: "error",
         });
       } finally {
@@ -249,7 +246,7 @@ export function useTechnologies() {
 
     reader.onerror = () => {
       setNotification({
-        message: "Ocurrió un error al leer el archivo.",
+        message: "No se pudo abrir el archivo. Probá de nuevo o elegí otro.",
         type: "error",
       });
       event.target.value = "";
@@ -269,7 +266,10 @@ export function useTechnologies() {
     setOriginalEditingTitle(null);
 
     setNotification({
-      message: "Tecnologías importadas correctamente.",
+      message:
+        pendingImport.length === 1
+          ? "Se importó 1 tecnología."
+          : `Se importaron ${pendingImport.length} tecnologías.`,
       type: "success",
     });
   }

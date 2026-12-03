@@ -83,6 +83,7 @@ select:focus-visible {
   color: #a3abc0;
   line-height: 1.8;
   font-size: 16px;
+  text-wrap: pretty;
 }
 
 /* BARRA DE HERRAMIENTAS */

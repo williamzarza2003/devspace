@@ -97,15 +97,21 @@ export function parseImportedTechnologies(json: string): Technology[] {
   try {
     data = JSON.parse(json);
   } catch {
-    throw new Error("El archivo no es un JSON válido.");
+    throw new Error(
+      "El archivo no es un JSON válido. Revisá que no le falte una coma o una llave.",
+    );
   }
 
   if (!Array.isArray(data) || data.length === 0) {
-    throw new Error("El archivo no contiene una lista válida.");
+    throw new Error(
+      "El archivo tiene que traer una lista con al menos una tecnología, como la que sale al exportar.",
+    );
   }
 
   if (!data.every(isValidTechnology)) {
-    throw new Error("El archivo contiene tecnologías con datos inválidos.");
+    throw new Error(
+      "Hay tecnologías sin nombre, sin descripción o con una categoría que no existe. Revisá el archivo.",
+    );
   }
 
   const technologies = data.map(trimTechnology);
@@ -114,7 +120,9 @@ export function parseImportedTechnologies(json: string): Technology[] {
   );
 
   if (new Set(titles).size !== titles.length) {
-    throw new Error("El archivo contiene tecnologías duplicadas.");
+    throw new Error(
+      "Hay tecnologías repetidas en el archivo. Dejá una sola de cada nombre.",
+    );
   }
 
   return technologies;

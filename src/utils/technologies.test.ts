@@ -44,9 +44,7 @@ describe("filterTechnologies", () => {
 
 describe("sortTechnologies", () => {
   it("mantiene el orden original con default", () => {
-    expect(titles(sortTechnologies(sample, "default"))).toEqual(
-      titles(sample),
-    );
+    expect(titles(sortTechnologies(sample, "default"))).toEqual(titles(sample));
   });
 
   it("ordena A → Z y Z → A", () => {
@@ -105,16 +103,16 @@ describe("parseImportedTechnologies", () => {
 
   it("rechaza JSON mal formado", () => {
     expect(() => parseImportedTechnologies("{no es json")).toThrow(
-      "El archivo no es un JSON válido.",
+      "El archivo no es un JSON válido. Revisá que no le falte una coma o una llave.",
     );
   });
 
   it("rechaza listas vacías o que no son listas", () => {
     expect(() => parseImportedTechnologies("[]")).toThrow(
-      "El archivo no contiene una lista válida.",
+      "El archivo tiene que traer una lista con al menos una tecnología, como la que sale al exportar.",
     );
     expect(() => parseImportedTechnologies('{"a":1}')).toThrow(
-      "El archivo no contiene una lista válida.",
+      "El archivo tiene que traer una lista con al menos una tecnología, como la que sale al exportar.",
     );
   });
 
@@ -126,10 +124,10 @@ describe("parseImportedTechnologies", () => {
       { label: "LENGUAJE", title: "   ", description: "Y" },
     ]);
     expect(() => parseImportedTechnologies(badCategory)).toThrow(
-      "El archivo contiene tecnologías con datos inválidos.",
+      "Hay tecnologías sin nombre, sin descripción o con una categoría que no existe. Revisá el archivo.",
     );
     expect(() => parseImportedTechnologies(emptyTitle)).toThrow(
-      "El archivo contiene tecnologías con datos inválidos.",
+      "Hay tecnologías sin nombre, sin descripción o con una categoría que no existe. Revisá el archivo.",
     );
   });
 
@@ -139,7 +137,7 @@ describe("parseImportedTechnologies", () => {
       { label: "LENGUAJE", title: " go ", description: "B" },
     ]);
     expect(() => parseImportedTechnologies(json)).toThrow(
-      "El archivo contiene tecnologías duplicadas.",
+      "Hay tecnologías repetidas en el archivo. Dejá una sola de cada nombre.",
     );
   });
 });
