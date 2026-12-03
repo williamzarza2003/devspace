@@ -22,12 +22,9 @@ function DashboardStats({ technologies }: DashboardStatsProps) {
   }));
 
   return (
-    <section className="dashboard-stats" aria-label="Estadísticas">
+    <section className="dashboard-stats" aria-labelledby="stats-title">
       <div className="stats-heading">
-        <div>
-          <span className="stats-eyebrow">RESUMEN GENERAL</span>
-          <h2>Tu espacio de desarrollo</h2>
-        </div>
+        <h2 id="stats-title">Resumen</h2>
 
         <span className="stats-total">
           {total} {total === 1 ? "tecnología" : "tecnologías"}
@@ -38,7 +35,7 @@ function DashboardStats({ technologies }: DashboardStatsProps) {
         <article className="stat-card stat-total">
           <div className="stat-icon">✦</div>
           <div>
-            <p>Total registradas</p>
+            <p>Total</p>
             <strong>{total}</strong>
           </div>
         </article>
@@ -56,7 +53,7 @@ function DashboardStats({ technologies }: DashboardStatsProps) {
 
       <div className="distribution-panel">
         <div className="distribution-heading">
-          <h3>Distribución por categorías</h3>
+          <h3>Por categoría</h3>
           <span>{total} en total</span>
         </div>
 

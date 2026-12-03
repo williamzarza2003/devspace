@@ -55,7 +55,7 @@ function App() {
 
         <section className="hero">
           <h1>DEVSPACE</h1>
-          <p>Organizá y seguí las tecnologías que estás aprendiendo.</p>
+          <p>Acá anoto las tecnologías que uso y las que quiero aprender.</p>
         </section>
         <DashboardStats technologies={technologies} />
 
@@ -96,7 +96,7 @@ function App() {
               type="button"
               onClick={handleResetTechnologies}
             >
-              Restaurar valores predeterminados
+              Volver a la lista de ejemplo
             </button>
           </div>
         </div>
@@ -105,7 +105,7 @@ function App() {
           <h2>Mis tecnologías</h2>
 
           <span className="technology-count">
-            {filteredTechnologies.length} de {technologies.length} registradas
+            Mostrando {filteredTechnologies.length} de {technologies.length}
           </span>
         </div>
 
@@ -117,7 +117,7 @@ function App() {
         />
 
         <div className="sort-control">
-          <label htmlFor="technology-sort">Ordenar tecnologías</label>
+          <label htmlFor="technology-sort">Ordenar por</label>
 
           <div className="sort-select-wrapper">
             <select
@@ -129,7 +129,7 @@ function App() {
                 }
               }}
             >
-              <option value="default">Orden original</option>
+              <option value="default">Como las fui cargando</option>
               <option value="az">Nombre: A → Z</option>
               <option value="za">Nombre: Z → A</option>
               <option value="category">Categoría</option>
@@ -162,33 +162,31 @@ function App() {
             <div className="empty-state">
               {technologies.length === 0 ? (
                 <>
-                  <h3>Tu espacio está vacío</h3>
-                  <p>
-                    Todavía no agregaste tecnologías. ¡Incorporá tu primera
-                    herramienta para comenzar!
-                  </p>
+                  <h3>No hay tecnologías cargadas</h3>
+                  <p>Agregá una con el formulario de arriba.</p>
                 </>
               ) : (
                 <>
-                  <h3>No encontramos resultados</h3>
-                  <p>
-                    No hay tecnologías que coincidan con tu búsqueda o
-                    categoría. Probá con otros términos o filtros.
-                  </p>
+                  <h3>Sin resultados</h3>
+                  <p>Probá con otro nombre o elegí «Todas las categorías».</p>
                 </>
               )}
             </div>
           )}
         </section>
 
-
-        <footer>DEVSPACE · Desarrollado por William Zarza</footer>
+        <footer>DEVSPACE · Hecho por William Zarza en Ciudad del Este</footer>
       </main>
 
       {pendingConfirmation && (
         <ConfirmModal
           title={pendingConfirmation.title}
           message={pendingConfirmation.message}
+          confirmLabel={
+            pendingConfirmation.action === "delete"
+              ? "Eliminar"
+              : "Volver a la lista"
+          }
           onConfirm={handleConfirmAction}
           onCancel={handleCancelConfirmation}
         />
@@ -196,8 +194,13 @@ function App() {
 
       {pendingImport && (
         <ConfirmModal
-          title="Importar tecnologías"
-          message={`Se reemplazarán tus tecnologías actuales por ${pendingImport.length} tecnologías del archivo. ¿Deseás continuar?`}
+          title="¿Importar este archivo?"
+          message={`Lo que tenés ahora se reemplaza por ${
+            pendingImport.length === 1
+              ? "la tecnología"
+              : `las ${pendingImport.length} tecnologías`
+          } del archivo.`}
+          confirmLabel="Importar"
           onConfirm={handleConfirmImport}
           onCancel={handleCancelImport}
         />

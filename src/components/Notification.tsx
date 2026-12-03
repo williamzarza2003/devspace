@@ -35,7 +35,7 @@ function Notification({ message, type, onClose }: NotificationProps) {
         className="notification-close"
         type="button"
         onClick={onClose}
-        aria-label="Cerrar notificación"
+        aria-label="Cerrar aviso"
       >
         ×
       </button>
